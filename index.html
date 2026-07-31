@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechEase — Feel Confident With Your Computer in 90 Days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #FBF3E7;
+    --paper-2: #F3E8D6;
+    --ink: #26332F;
+    --ink-soft: #4B5A54;
+    --gold: #C0842A;
+    --gold-deep: #9C6A1F;
+    --sage: #AFC4B5;
+    --sage-deep: #6F8B7B;
+    --rule: rgba(38,51,47,0.16);
+    --step: 1;
+    --fs-base: calc(17px * var(--step));
+    --fs-lg: calc(20px * var(--step));
+    --fs-xl: calc(28px * var(--step));
+    --fs-hero: calc(44px * var(--step));
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Atkinson Hyperlegible', sans-serif;
+    font-size:var(--fs-base);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    color:var(--ink);
+    line-height:1.15;
+    margin:0 0 0.5em 0;
+    font-weight:600;
+  }
+  a{color:var(--gold-deep);}
+  p{margin:0 0 1em 0;}
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+
+  .skip-link{
+    position:absolute; left:-999px; top:0; background:var(--ink); color:var(--paper);
+    padding:10px 16px; z-index:100; border-radius:0 0 6px 0;
+  }
+  .skip-link:focus{left:0;}
+
+  .topbar{ background:var(--ink); color:var(--paper); padding:14px 0; }
+  .topbar-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .brand{ font-family:'Fraunces', serif; font-weight:600; font-size:20px; color:var(--paper); text-decoration:none; }
+  .text-size-control{
+    display:flex; align-items:center; gap:10px; background:rgba(251,243,231,0.08);
+    border:1px solid rgba(251,243,231,0.35); border-radius:999px; padding:6px 8px;
+  }
+  .text-size-control span{font-size:14px; padding-left:6px; opacity:0.9;}
+  .ts-btn{
+    background:transparent; border:1px solid rgba(251,243,231,0.5); color:var(--paper);
+    width:34px; height:34px; border-radius:50%; font-size:16px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; font-family:inherit;
+  }
+  .ts-btn:hover{background:rgba(251,243,231,0.15);}
+  .ts-btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:3px solid var(--gold); outline-offset:2px;
+  }
+
+  .hero{ padding:64px 0 48px 0; border-bottom:1px solid var(--rule); }
+  .eyebrow{
+    font-size:15px; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold-deep);
+    font-weight:700; margin-bottom:14px; display:block;
+  }
+  .hero h1{font-size:var(--fs-hero); max-width:14ch;}
+  .hero .lede{font-size:var(--fs-lg); color:var(--ink-soft); max-width:52ch;}
+  .hero-actions{display:flex; gap:14px; margin-top:28px; flex-wrap:wrap; align-items:center;}
+  .btn-primary{
+    background:var(--gold); color:var(--ink); border:none; padding:16px 30px;
+    font-size:var(--fs-lg); font-weight:700; border-radius:8px; cursor:pointer;
+    font-family:'Atkinson Hyperlegible', sans-serif; text-decoration:none; display:inline-block;
+  }
+  .btn-primary:hover{background:var(--gold-deep); color:var(--paper);}
+  .btn-secondary{ color:var(--ink); font-weight:700; text-decoration:underline; font-size:var(--fs-lg); }
+  .hero-note{font-size:15px; color:var(--ink-soft); margin-top:10px;}
+
+  .reassure{ background:var(--paper-2); padding:22px 0; border-bottom:1px solid var(--rule); }
+  .reassure-inner{display:flex; gap:28px; flex-wrap:wrap; justify-content:space-between;}
+  .reassure-item{display:flex; align-items:center; gap:10px; font-size:15px; color:var(--ink-soft); font-weight:700;}
+  .dot{width:8px; height:8px; border-radius:50%; background:var(--sage-deep); flex-shrink:0;}
+
+  section{padding:56px 0;}
+  section + section{border-top:1px solid var(--rule);}
+  .kicker{color:var(--gold-deep); font-weight:700; font-size:15px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px; display:block;}
+
+  .path{list-style:none; margin:32px 0 0 0; padding:0; display:flex; flex-direction:column; gap:0;}
+  .path li{ display:grid; grid-template-columns:64px 1fr; gap:20px; padding:22px 0; border-top:1px solid var(--rule); }
+  .path li:last-child{border-bottom:1px solid var(--rule);}
+  .path-num{ font-family:'Fraunces', serif; font-size:26px; color:var(--gold-deep); font-weight:600; }
+  .path h3{font-size:var(--fs-lg); margin-bottom:6px;}
+  .path p{color:var(--ink-soft); margin:0;}
+
+  .learn-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:28px; }
+  .learn-card{ background:var(--paper-2); border:1px solid var(--rule); border-radius:10px; padding:22px; }
+  .learn-card h3{font-size:var(--fs-base); margin-bottom:6px;}
+  .learn-card p{color:var(--ink-soft); font-size:15px; margin:0;}
+
+  .outcomes{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px; }
+  .outcome{ display:flex; gap:12px; align-items:flex-start; padding:4px 0; }
+  .outcome-mark{ color:var(--sage-deep); font-size:20px; line-height:1.4; flex-shrink:0; }
+  .outcome p{ margin:0; color:var(--ink-soft); font-size:15px; }
+
+  .honesty{ background:var(--sage); border-radius:10px; padding:28px 30px; margin-top:8px; }
+  .honesty p{color:var(--ink); margin:0; font-size:var(--fs-base);}
+  .honesty strong{color:var(--ink);}
+
+  .about-techease{ background:var(--paper-2); border-radius:10px; padding:28px 30px; border:1px solid var(--rule); }
+  .about-techease p{color:var(--ink-soft); margin:0;}
+
+  .signup-box{ background:var(--ink); color:var(--paper); border-radius:14px; padding:40px 34px; text-align:center; }
+  .signup-box h2{color:var(--paper); font-size:var(--fs-xl);}
+  .signup-box p{color:rgba(251,243,231,0.82);}
+  .signup-box .btn-primary{ margin-top:22px; font-size:var(--fs-xl); padding:18px 40px; }
+
+  details{ border-top:1px solid var(--rule); padding:18px 0; }
+  details:last-child{border-bottom:1px solid var(--rule);}
+  summary{ font-weight:700; font-size:var(--fs-base); cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"+"; font-size:22px; color:var(--gold-deep); font-weight:400;}
+  details[open] summary::after{content:"–";}
+  details p{color:var(--ink-soft); margin-top:12px; margin-bottom:0;}
+
+  footer{ background:var(--ink); color:var(--paper); padding:36px 0; border-top:1px solid rgba(251,243,231,0.1); }
+  footer a{ color:var(--gold); text-decoration:underline; }
+  footer a:hover{ color:var(--gold-deep); }
+  footer p{ font-size:14px; color:rgba(251,243,231,0.7); margin:0 0 6px 0; }
+  footer p:last-child{ margin-bottom:0; }
+  .footer-grid{ display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:16px; padding-top:16px; border-top:1px solid rgba(251,243,231,0.1); }
+  .footer-grid h4{ font-family:'Fraunces', serif; font-size:16px; color:var(--paper); margin:0 0 8px 0; font-weight:600; }
+  .footer-grid p{ font-size:13px; color:rgba(251,243,231,0.6); margin:0; line-height:1.5; }
+  .footer-grid .privacy-links{ display:flex; gap:16px; flex-wrap:wrap; margin-top:4px; }
+  .footer-grid .privacy-links a{ font-size:13px; color:rgba(251,243,231,0.6); text-decoration:underline; }
+  .footer-grid .privacy-links a:hover{ color:var(--gold); }
+
+  @media (max-width:600px){
+    .learn-grid{grid-template-columns:1fr;}
+    .outcomes{grid-template-columns:1fr;}
+    .path li{grid-template-columns:44px 1fr;}
+    .hero{padding:44px 0 36px 0;}
+    section{padding:40px 0;}
+    .footer-grid{grid-template-columns:1fr; gap:20px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="brand">TechEase</span>
+    <div class="text-size-control" role="group" aria-label="Adjust text size">
+      <span>Text size</span>
+      <button class="ts-btn" id="ts-down" aria-label="Decrease text size">A−</button>
+      <button class="ts-btn" id="ts-up" aria-label="Increase text size">A+</button>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">TechEase recommends — a 90-day course for adults 50+</span>
+      <h1>You don't have to feel behind.</h1>
+      <p class="lede">Learn to use your phone and computer at your own pace — clear lessons, no jargon, and no rushing. Video calls with grandkids, staying safe online, and everyday tasks made simple.</p>
+      <div class="hero-actions">
+        <a href="https://masteryourmachinein90days.com/offer/video-ds24#aff=Rana0800" class="btn-primary" target="_blank" rel="noopener noreferrer">To Access the Course, Click Here</a>
+        <a href="#curriculum" class="btn-secondary">See what's covered</a>
+      </div>
+      <p class="hero-note">One-time payment of $89 USD (approx. $125 CAD at current rates — you'll be charged in USD, so the exact CAD amount depends on your bank's exchange rate). 60-day money-back guarantee.</p>
+    </div>
+  </section>
+
+  <div class="reassure">
+    <div class="wrap reassure-inner">
+      <div class="reassure-item"><span class="dot"></span> Go at your own pace</div>
+      <div class="reassure-item"><span class="dot"></span> Revisit any lesson, any time</div>
+      <div class="reassure-item"><span class="dot"></span> Written for beginners</div>
+    </div>
+  </div>
+
+  <section id="curriculum">
+    <div class="wrap">
+      <span class="kicker">How the course works</span>
+      <h2>One short lesson a day, for 90 days</h2>
+      <p class="lede" style="max-width:56ch; margin-top:-6px;">Starting from zero knowledge, you'll receive a short lesson by email each day. No live classes to attend, no schedule to keep — you read it when it suits you, and every lesson stays available to revisit.</p>
+      <ol class="path">
+        <li>
+          <span class="path-num">01</span>
+          <div>
+            <h3>Delivered daily by email</h3>
+            <p>Bite-sized lessons land in your inbox — nothing to install, no app to figure out first.</p>
+          </div>
+        </li>
+        <li>
+          <span class="path-num">02</span>
+          <div>
+            <h3>Starts from zero</h3>
+            <p>Built for people with no computer background — nothing is assumed.</p>
+          </div>
+        </li>
+        <li>
+          <span class="path-num">03</span>
+          <div>
+            <h3>Nothing to keep up with</h3>
+            <p>Fall behind on a busy week and pick back up whenever — there's no live schedule to miss.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Why this matters right now</span>
+      <h2>Being online and feeling confident online aren't the same thing</h2>
+      <p class="lede" style="max-width:56ch; margin-top:-6px;">Statistics Canada's most recent survey found over 8 in 10 Canadian seniors are online, but usage isn't the same as comfort — many are still sticking to the same one or two things they already know, while everyday life keeps asking for more. The same data found cyber security incidents affecting Canadians rose sharply in recent years, which makes knowing what to trust online more important than ever.</p>
+      <div class="outcomes" style="margin-top:20px;">
+        <div class="outcome"><span class="outcome-mark">–</span><p>Banking, medical appointments, and government services increasingly assume you're online</p></div>
+        <div class="outcome"><span class="outcome-mark">–</span><p>Family across the country or abroad is easiest to reach by video call</p></div>
+        <div class="outcome"><span class="outcome-mark">–</span><p>Scam calls and texts are more convincing than they used to be</p></div>
+        <div class="outcome"><span class="outcome-mark">–</span><p>Confidence, not intelligence, is usually the actual barrier</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">What you'll be able to do</span>
+      <h2>Small skills that add up</h2>
+      <div class="learn-grid">
+        <div class="learn-card">
+          <h3>Video calling</h3>
+          <p>See and talk with family whenever you'd like, without waiting for someone to help set it up.</p>
+        </div>
+        <div class="learn-card">
+          <h3>Email basics</h3>
+          <p>Send, reply, and organize messages without second-guessing yourself.</p>
+        </div>
+        <div class="learn-card">
+          <h3>Spotting scams</h3>
+          <p>Recognize the signs of a suspicious email, text, or call before it becomes a problem.</p>
+        </div>
+        <div class="learn-card">
+          <h3>Everyday apps</h3>
+          <p>Feel comfortable trying new apps instead of avoiding them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">By the end of 90 days</span>
+      <h2>What you'll walk away with</h2>
+      <div class="outcomes">
+        <div class="outcome"><span class="outcome-mark">–</span><p>The confidence to try something new on your device without fear of "breaking" it</p></div>
+        <div class="outcome"><span class="outcome-mark">–</span><p>A habit of double-checking suspicious messages before clicking</p></div>
+        <div class="outcome"><span class="outcome-mark">–</span><p>The ability to set up a video call on your own, start to finish</p></div>
+        <div class="outcome"><span class="outcome-mark">–</span><p>A working knowledge of the apps you already have installed</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Why TechEase?</span>
+      <h2>We only recommend what we trust</h2>
+      <div class="about-techease">
+        <p>TechEase is dedicated to helping adults 50+ feel confident with technology. We review and recommend courses, tools, and resources that are clear, patient, and built for real beginners — no tech-speak, no pressure. Every recommendation we make is based on real value, not just commission.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="honesty">
+        <p><strong>A note on what this is — and isn't.</strong> This course won't turn you into a tech expert overnight, and results vary from person to person. What it offers is a clear, patient, self-paced way to build real comfort with your devices, taught in plain language.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="signup">
+    <div class="wrap">
+      <div class="signup-box">
+        <h2>Ready to get started?</h2>
+        <p>$89 USD, one-time payment (approx. $125 CAD — your card will be charged in USD, so the exact CAD amount depends on your bank's exchange rate). Your first lesson arrives by email as soon as you're signed up, and you're covered by a 60-day money-back guarantee.</p>
+        <a href="https://masteryourmachinein90days.com/offer/video-ds24#aff=Rana0800" class="btn-primary" target="_blank" rel="noopener noreferrer">To Access the Course, Click Here</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Common questions</span>
+      <h2>Before you decide</h2>
+
+      <details>
+        <summary>Do I need to know anything about computers already?</summary>
+        <p>No. The course is built for complete beginners and starts from the very basics.</p>
+      </details>
+      <details>
+        <summary>What if I fall behind?</summary>
+        <p>There's no schedule to keep up with. Every lesson stays available, and you can repeat any part as often as you like.</p>
+      </details>
+      <details>
+        <summary>What device do I need?</summary>
+        <p>A computer, tablet, or smartphone — the lessons are written to work with whatever you're using.</p>
+      </details>
+      <details>
+        <summary>Is there a refund if it's not for me?</summary>
+        <p>Yes — a 60-day, 100% money-back guarantee. If it's not the right fit, you can request a full refund within 60 days.</p>
+      </details>
+      <details>
+        <summary>Is this a subscription?</summary>
+        <p>No. It's a single one-time payment of $89, with no recurring charges.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 TechEase. All rights reserved.</p>
+
+    <div class="footer-grid">
+      <div>
+        <h4>Privacy Policy</h4>
+        <p>TechEase respects your privacy. We do not collect, store, or share any personal information unless you voluntarily provide it (e.g., by clicking an affiliate link to the course provider).</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Questions about the course itself are handled by the course provider once you follow the link above.</p>
+        <div class="privacy-links">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var root = document.documentElement;
+    var step = 1;
+    var min = 0.85, max = 1.35, incr = 0.1;
+    function apply(){ root.style.setProperty('--step', step); }
+    document.getElementById('ts-up').addEventListener('click', function(){
+      step = Math.min(max, +(step + incr).toFixed(2));
+      apply();
+    });
+    document.getElementById('ts-down').addEventListener('click', function(){
+      step = Math.max(min, +(step - incr).toFixed(2));
+      apply();
+    });
+  })();
+</script>
+
+</body>
+</html>
